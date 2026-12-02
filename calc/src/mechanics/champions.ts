@@ -21,6 +21,8 @@ import {
   checkMultihitBoost,
   checkRawStatChanges,
   checkSeedBoost,
+  checkSpecialOrder,
+  checkDownload,
   computeFinalStats,
   countBoosts,
   getBaseDamage,
@@ -61,6 +63,11 @@ export function calculateChampions(
 
   checkIntimidate(gen, attacker, defender);
   checkIntimidate(gen, defender, attacker);
+  checkSpecialOrder(attacker);
+  checkSpecialOrder(defender);
+  // Calculadora Champions: Download llega con Porygon-Z en la Regulación M-D.
+  checkDownload(attacker, defender, field.isWonderRoom);
+  checkDownload(defender, attacker, field.isWonderRoom);
 
   if (move.named('Meteor Beam', 'Electro Shot')) {
     attacker.boosts.spa += attacker.hasAbility('Contrary') ? -1 : 1;
@@ -741,6 +748,11 @@ export function calculateBPModsChampions(
 
   // Use BasePower after moves with custom BP to determine if Technician should boost
   if ((attacker.hasAbility('Technician') && basePower <= 60) ||
+    // Calculadora Champions: Toxic Boost (Zangoose, M-D) y Flare Boost, como en Gen 9.
+    (attacker.hasAbility('Flare Boost') &&
+      attacker.hasStatus('brn') && move.category === 'Special') ||
+    (attacker.hasAbility('Toxic Boost') &&
+      attacker.hasStatus('psn', 'tox') && move.category === 'Physical') ||
     (attacker.hasAbility('Mega Launcher') && move.flags.pulse) ||
     (attacker.hasAbility('Strong Jaw') && move.flags.bite) ||
     (attacker.hasAbility('Steely Spirit') && move.hasType('Steel')) ||
@@ -898,6 +910,29 @@ export function calculateAtModsChampions(
 ) {
   const atMods = [];
 
+  // Calculadora Champions: lo que sigue hasta Solar Power viene de Gen 9 para las
+  // habilidades y objetos de la Regulación M-D y de la dex completa.
+  if ((attacker.hasAbility('Slow Start') && attacker.abilityOn && move.category === 'Physical') ||
+      (attacker.hasAbility('Defeatist') && attacker.curHP() <= attacker.maxHP() / 2)
+  ) {
+    atMods.push(2048);
+    desc.attackerAbility = attacker.ability;
+  } else if (attacker.hasAbility('Gorilla Tactics') && move.category === 'Physical') {
+    atMods.push(6144);
+    desc.attackerAbility = attacker.ability;
+  } else if (
+    (attacker.hasAbility('Steelworker') && move.hasType('Steel')) ||
+    (attacker.hasAbility('Dragon\'s Maw') && move.hasType('Dragon')) ||
+    (attacker.hasAbility('Rocky Payload') && move.hasType('Rock'))
+  ) {
+    atMods.push(6144);
+    desc.attackerAbility = attacker.ability;
+  } else if (attacker.hasAbility('Transistor') && move.hasType('Electric')) {
+    atMods.push(5325);
+    desc.attackerAbility = attacker.ability;
+  }
+
+
   if (
     (attacker.hasAbility('Solar Power') &&
      field.hasWeather('Sun') &&
@@ -947,8 +982,38 @@ export function calculateAtModsChampions(
     desc.defenderAbility = defender.ability;
   }
 
-  if (attacker.hasItem('Light Ball') && attacker.name.includes('Pikachu')) {
+  // Calculadora Champions: habilidades «of Ruin» de Gen 9, en el mismo orden que allá.
+  const isTabletsOfRuinActive = (defender.hasAbility('Tablets of Ruin') || field.isTabletsOfRuin) &&
+    !attacker.hasAbility('Tablets of Ruin');
+  const isVesselOfRuinActive = (defender.hasAbility('Vessel of Ruin') || field.isVesselOfRuin) &&
+    !attacker.hasAbility('Vessel of Ruin');
+  if (
+    (isTabletsOfRuinActive && move.category === 'Physical') ||
+    (isVesselOfRuinActive && move.category === 'Special')
+  ) {
+    if (defender.hasAbility('Tablets of Ruin') || defender.hasAbility('Vessel of Ruin')) {
+      desc.defenderAbility = defender.ability;
+    } else {
+      desc[move.category === 'Special' ? 'isVesselOfRuin' : 'isTabletsOfRuin'] = true;
+    }
+    atMods.push(3072);
+  }
+
+  if ((attacker.hasItem('Light Ball') && attacker.name.includes('Pikachu')) ||
+      // Calculadora Champions: objetos de Gen 9 para la dex completa.
+      (attacker.hasItem('Thick Club') && attacker.named('Cubone', 'Marowak', 'Marowak-Alola') &&
+       move.category === 'Physical') ||
+      (attacker.hasItem('Deep Sea Tooth') && attacker.named('Clamperl') &&
+       move.category === 'Special')
+  ) {
     atMods.push(8192);
+    desc.attackerItem = attacker.item;
+  } else if (
+    // Calculadora Champions: Choice Band y Choice Specs llegan en la Regulación M-D.
+    (attacker.hasItem('Choice Band') && move.category === 'Physical') ||
+    (attacker.hasItem('Choice Specs') && move.category === 'Special')
+  ) {
+    atMods.push(6144);
     desc.attackerItem = attacker.item;
   }
 
@@ -1039,6 +1104,34 @@ export function calculateDfModsChampions(
     desc.defenderAbility = defender.ability;
   }
 
+  // Calculadora Champions: habilidades «of Ruin» de Gen 9, para la dex completa.
+  const isSwordOfRuinActive = (attacker.hasAbility('Sword of Ruin') || field.isSwordOfRuin) &&
+    !defender.hasAbility('Sword of Ruin');
+  const isBeadsOfRuinActive = (attacker.hasAbility('Beads of Ruin') || field.isBeadsOfRuin) &&
+    !defender.hasAbility('Beads of Ruin');
+  if ((isSwordOfRuinActive && hitsPhysical) || (isBeadsOfRuinActive && !hitsPhysical)) {
+    if (attacker.hasAbility('Sword of Ruin') || attacker.hasAbility('Beads of Ruin')) {
+      desc.attackerAbility = attacker.ability;
+    } else {
+      desc[hitsPhysical ? 'isSwordOfRuin' : 'isBeadsOfRuin'] = true;
+    }
+    dfMods.push(3072);
+  }
+
+  // Calculadora Champions: Assault Vest llega en la Regulación M-D; el resto, dex completa.
+  if ((defender.hasItem('Eviolite') &&
+      (defender.name === 'Dipplin' || gen.species.get(toID(defender.name))?.nfe)) ||
+      (!hitsPhysical && defender.hasItem('Assault Vest'))) {
+    dfMods.push(6144);
+    desc.defenderItem = defender.item;
+  } else if (
+    (defender.hasItem('Metal Powder') && defender.named('Ditto') && hitsPhysical) ||
+    (defender.hasItem('Deep Sea Scale') && defender.named('Clamperl') && !hitsPhysical)
+  ) {
+    dfMods.push(8192);
+    desc.defenderItem = defender.item;
+  }
+
   return dfMods;
 }
 
@@ -1119,8 +1212,15 @@ export function calculateFinalModsChampions(
     desc.isAuroraVeil = true;
   }
 
-  if (attacker.hasAbility('Sniper') && isCritical) {
+  if (attacker.hasAbility('Neuroforce') && typeEffectiveness > 1) {
+    // Calculadora Champions: Neuroforce y Tinted Lens de Gen 9, para la dex completa.
+    finalMods.push(5120);
+    desc.attackerAbility = attacker.ability;
+  } else if (attacker.hasAbility('Sniper') && isCritical) {
     finalMods.push(6144);
+    desc.attackerAbility = attacker.ability;
+  } else if (attacker.hasAbility('Tinted Lens') && typeEffectiveness < 1) {
+    finalMods.push(8192);
     desc.attackerAbility = attacker.ability;
   }
 

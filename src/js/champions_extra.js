@@ -477,7 +477,12 @@
 	function renderBar() {
 		var r = calc.REGULACION || {};
 		var es = state.lang !== 'en';
-		var estado = r.estado === 'confirmado' ? (es ? 'confirmado' : 'confirmed') : (es ? 'especulación' : 'speculation');
+		var ESTADOS = {
+			confirmado: es ? 'confirmado' : 'confirmed',
+			parcial: es ? 'datamine, con datos por confirmar' : 'datamined, some data pending',
+			especulacion: es ? 'especulación' : 'speculation',
+		};
+		var estado = ESTADOS[r.estado] || ESTADOS.especulacion;
 		$('#champ-data-info').text(
 			(es ? 'Datos: ' : 'Data: ') + (r.nombre || 'Champions') + ' · ' + (r.fecha || '') + ' · ' + estado
 		).attr('title', (r.notas || []).join('\n'));

@@ -267,6 +267,13 @@ export function checkIntrepidSword(source: Pokemon, gen: Generation) {
   }
 }
 
+/** Champions: Special Order (Menú Especial, Mega Tatsugiri) sube el At. Esp. 1 nivel al entrar. */
+export function checkSpecialOrder(source: Pokemon) {
+  if (source.hasAbility('Special Order') && source.abilityOn) {
+    source.boosts.spa = Math.min(6, source.boosts.spa + 1);
+  }
+}
+
 export function checkDauntlessShield(source: Pokemon, gen: Generation) {
   if (source.hasAbility('Dauntless Shield') && (gen.num === 8 || source.abilityOn)) {
     source.boosts.def = Math.min(6, source.boosts.def + 1);

@@ -7,6 +7,31 @@ Proyecto personal basado en la
 [calculadora de daño de Smogon](https://github.com/smogon/damage-calc)
 (licencia MIT, ver `LICENSE`), que ya implementa la mecánica de Champions.
 
+## Regulación cargada: M-D (versión 1.3.0)
+
+Del 2 de diciembre de 2026 al 3 de marzo de 2027. Sale del **datamine de los
+textos del juego 1.3.0** ([projectpokemon/champout](https://github.com/projectpokemon/champout))
+y de las notas del parche:
+
+- **Pokémon nuevos**: Grumpig, Flygon, Zangoose, Seviper, Kecleon, Regirock,
+  Regice, Registeel, Regigigas, Regieleki, Regidrago, Latias, Latios,
+  Porygon-Z, Heatran, Cryogonal, Cobalion, Terrakion, Virizion, Greninja
+  (Battle Bond), Dondozo, Flamigo, Grafaiai y Tatsugiri (3 formas).
+- **Megas nuevas**: Mega Heatran (Water Compaction), Mega Tatsugiri en sus 3
+  formas (habilidad nueva *Special Order*: At. Esp. +1 al entrar), Mega
+  Latias y Mega Latios.
+- **Objetos nuevos**: Choice Band, Choice Specs, Assault Vest, Weakness
+  Policy, Toxic Orb, Flame Orb, Adrenaline Orb, Mirror Herb y las 4 piedras.
+- **Parche 1.3.0**: Rock Slide 95% y 20% de retroceso; Screech, Steel Wing,
+  Metal Sound y Frost Breath 100%; Flash Fire da *Fire Boost* (se mantiene al
+  megaevolucionar); Stalwart ignora sustitutos; 33 Pokémon con movimientos
+  nuevos (Psych Up, Slack Off, Roost, Tailwind, Wonder Room, Play Rough).
+
+**Por confirmar** (el juego aún no publica su *masterdata* 1.3.0): las
+estadísticas de las 4 Megas nuevas (se usan las de Leyendas Z-A / ROZA) y los
+learnsets de los Pokémon nuevos (en «Solo legales» se les muestran todos los
+movimientos legales). Cuando salgan, se actualiza `calc/src/data/regulacion.ts`.
+
 ## Qué tiene
 
 - **Formato Champions**: nivel 50 fijo, Stat Points (66 en total, 32 por

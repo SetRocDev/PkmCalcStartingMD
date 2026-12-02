@@ -274,7 +274,8 @@ $(".ability").bind("keyup change", function () {
 	}
 
 	var TOGGLE_ABILITIES = {
-		on: ['Intimidate', 'Slow Start', 'Teraform Zero'],
+		// Special Order: habilidad de Mega Tatsugiri en Champions (At. Esp. +1 al entrar).
+		on: ['Intimidate', 'Slow Start', 'Teraform Zero', 'Special Order'],
 		off: ['Flash Fire', 'Minus', 'Plus', 'Unburden', 'Analytic', 'Stakeout', 'Electromorphosis'],
 	};
 

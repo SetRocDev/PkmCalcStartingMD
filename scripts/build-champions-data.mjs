@@ -156,6 +156,18 @@ async function main() {
     learnsets[name] = [...new Set([...(learnsets[name] || []), ...list])].sort();
   }
 
+  // Movimientos nuevos de la regulación (calc/src/data/regulacion.ts → aprende).
+  const {REGULACION} = require(path.join(root, 'calc/dist/data/regulacion.js'));
+  for (const [move, who] of Object.entries(REGULACION.aprende || {})) {
+    const mv = moveById.get(id(move));
+    if (!mv) { sinMovimiento.add(move); continue; }
+    for (const raw of who) {
+      const name = speciesById.get(id(raw));
+      if (!name) { sinEspecie.push(raw); continue; }
+      learnsets[name] = [...new Set([...(learnsets[name] || []), mv])].sort();
+    }
+  }
+
   const header = '/* Generado por scripts/build-champions-data.mjs — no editar a mano. */\n';
   fs.writeFileSync(path.join(root, 'src/js/data/champions-i18n.js'),
     header + 'var CHAMPIONS_I18N = ' + JSON.stringify(i18n) + ';\n');

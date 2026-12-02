@@ -61,6 +61,8 @@ function check(name, ok, detail) {
   }
   check('legales: Garchomp aparece', (await searchSpecies('Garchomp')).includes('Garchomp'));
   check('legales: Flutter Mane no aparece', !(await searchSpecies('Flutter')).includes('Flutter Mane'));
+  check('M-D: Dondozo y Mega Heatran son legales', (await searchSpecies('Dondozo')).includes('Dondozo') &&
+    (await searchSpecies('Heatran')).includes('Heatran'));
   await page.click('label[for="champ-dex-full"]');
   check('dex completa: Flutter Mane aparece', (await searchSpecies('Flutter')).includes('Flutter Mane'));
   await page.click('label[for="champ-dex-legal"]');
