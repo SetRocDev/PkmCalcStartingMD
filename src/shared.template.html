@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Calculadora Champions</title>
+    <meta name="description" content="Calculadora de daño para Pokémon Champions (VGC), con toda la Pokédex para especular con la nueva regulación." />
+    <link rel="icon" type="image/x-icon" href="./img/favicon.png">
+    <link type="text/css" rel="stylesheet" href="./js/vendor/select2/select2.css" />
+    <link type="text/css" rel="stylesheet" href="./css/main.css?" />
+    <link type="text/css" rel="stylesheet" href="./css/vendor/bootstrap.css" />
+    <link type="text/css" rel="stylesheet" href="./css/dark-theme.css?" id="dark-theme-styles">
+    <script>
+        // Sin analíticas: gtag queda vacío para el código heredado de Smogon.
+        function gtag(){}
+    </script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-26211653-3');
+
+        window.onerror = function(err, uri, line) {
+            gtag('event', 'exception', {'description': uri + ':' + line + ': ' + err});
+            return false;
+        };
+    </script>
+    <!-- Immediately loads the dark theme in order to reduce FOIT -->
+    <script>
+        // localStorage will only store strings
+        // This means that if it has the value 'false',
+        // It will be truthy.
+        if ((localStorage.getItem('darkTheme') || '' + window.matchMedia('(prefers-color-scheme: dark)').matches) === 'false') {
+            document.getElementById('dark-theme-styles').disabled = true;
+        }
+    </script>
+</head>
+
+<body class="dark-theme">
+
+<header class="champ-header">
+    <span class="champ-brand">Calculadora Champions</span>
+</header>
+
+[content]
+
+<div class="credits">Calculadora Champions, proyecto personal sin fines de lucro. Basada en la
+    <a href="https://github.com/smogon/damage-calc" class="links-lighten" target="_blank" rel="noopener">calculadora de daño de Smogon</a>
+    (licencia MIT; creada por Honko y mantenida por Austin, Kris y colaboradores). Pokémon y sus nombres son marcas de Nintendo, Game Freak y The Pokémon Company.
+
+    <select id="dark-theme-toggle">
+        <option value="">Tema automático</option>
+        <option value="false">Tema claro</option>
+        <option value="true">Tema oscuro</option>
+    </select>
+    <script type="text/javascript" src="./js/dark-theme-toggle.js?"></script>
+</div>
+
+</body>
+
+</html>
