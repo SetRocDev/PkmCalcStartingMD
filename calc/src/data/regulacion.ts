@@ -38,7 +38,7 @@ export interface Regulacion {
   especies: {[name: string]: DeepPartial<SpeciesData>};
   /** Especies que pasan a ser legales (se suman a las de Champions). */
   especiesLegales: string[];
-  /** Cambios por movimiento (o movimiento nuevo completo). Todo movimiento listado cuenta como legal. */
+  /** Cambios por movimiento (o uno nuevo completo). Todo movimiento listado cuenta como legal. */
   movimientos: {[name: string]: DeepPartial<MoveData>};
   /** Objetos que pasan a ser legales. */
   objetosLegales: string[];
@@ -47,7 +47,7 @@ export interface Regulacion {
 }
 
 export const REGULACION: Regulacion = {
-  nombre: 'Champions — nueva regulación (especulación)',
+  nombre: 'Champions — nueva regulación',
   fecha: '2026-12-02',
   estado: 'especulacion',
   fuentes: [],

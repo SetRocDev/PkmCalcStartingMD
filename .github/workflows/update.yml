@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '27 23 */3 * *'
 
+# Actualiza los sets (incluidos los de Champions VGC) cada 3 días y los sube a main.
+permissions:
+  contents: write
+
 jobs:
   scheduled:
     runs-on: ubuntu-latest

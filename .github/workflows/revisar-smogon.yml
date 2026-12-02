@@ -1,0 +1,47 @@
+# Cada lunes revisa si la calculadora de Smogon cambió algo de Champions
+# (datos, mecánica o sets) desde el commit en UPSTREAM_COMMIT, y abre un issue
+# con la lista para traer esos cambios.
+name: Revisar cambios de Smogon
+
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar con smogon/damage-calc
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          base=$(tr -d '[:space:]' < UPSTREAM_COMMIT)
+          gh api "repos/smogon/damage-calc/compare/${base}...master" > compare.json
+          jq -r '.files[]?.filename' compare.json \
+            | grep -E 'calc/src/(data|mechanics)/|champions|calc/src/(stats|pokemon|calc|desc)\.ts' > cambios.txt || true
+          if [ ! -s cambios.txt ]; then echo "Sin cambios relevantes."; exit 0; fi
+          head=$(jq -r '.commits[-1].sha' compare.json)
+          title="Smogon cambió la calculadora (hasta ${head:0:7})"
+          if gh issue list --state open --search "in:title \"Smogon cambió\"" --json title --jq '.[].title' | grep -qF "$title"; then
+            echo "Ya hay un issue abierto."; exit 0
+          fi
+          {
+            echo "La calculadora de Smogon tiene cambios en archivos que afectan a Champions desde \`${base:0:7}\`."
+            echo
+            echo "Comparación: https://github.com/smogon/damage-calc/compare/${base}...${head}"
+            echo
+            echo "Archivos:"
+            sed 's/^/- `/; s/$/`/' cambios.txt
+            echo
+            echo "Commits:"
+            jq -r '.commits[] | "- " + .sha[0:7] + " " + (.commit.message | split("\n")[0])' compare.json
+            echo
+            echo "Al traerlos, actualizar \`UPSTREAM_COMMIT\` y correr las pruebas."
+          } > cuerpo.md
+          gh issue create --title "$title" --body-file cuerpo.md

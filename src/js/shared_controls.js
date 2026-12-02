@@ -260,7 +260,8 @@ $(".ability").bind("keyup change", function () {
 		var moveSelector = ".move" + i;
 		var moveHits = 3;
 
-		var moveName = $(this).closest(".poke-info").find(moveSelector).find(".select2-chosen").text();
+		// Calculadora Champions: el valor (en inglés), no el texto visible, que puede estar traducido.
+		var moveName = $(this).closest(".poke-info").find(moveSelector).find("select.move-selector").val();
 		var move = moves[moveName] || moves['(No Move)'];
 		if (move.multiaccuracy) {
 			moveHits = move.multihit;
@@ -587,7 +588,8 @@ $(".item").change(function () {
 		var moveSelector = ".move" + i;
 		var moveHits = 3;
 
-		var moveName = pokeObj.find(moveSelector).find(".select2-chosen").text();
+		// Calculadora Champions: el valor (en inglés), no el texto visible, que puede estar traducido.
+		var moveName = pokeObj.find(moveSelector).find("select.move-selector").val();
 		var move = moves[moveName] || moves['(No Move)'];
 		if (move.multiaccuracy) {
 			moveHits = move.multihit;

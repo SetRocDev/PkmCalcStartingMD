@@ -1,0 +1,65 @@
+# Pruebas y publicación de la calculadora en GitHub Pages.
+# Requiere: repositorio público (o GitHub Pro) y en Settings → Pages,
+# «Source: GitHub Actions».
+name: Pruebas y publicación
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Cuando se actualizan los sets automáticamente, se vuelve a publicar.
+  workflow_run:
+    workflows: [Update Sets]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Compilar
+        run: npm run build
+      - name: Pruebas del motor (incluye precisión de Champions)
+        run: cd calc && npx jest
+      - name: Prueba de punta a punta en el navegador
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node scripts/e2e-champions.cjs
+      - name: Preparar el sitio
+        run: |
+          cp dist/champions.html dist/index.html
+          rm -f dist/honkalculate.html dist/randoms.html dist/oms.html dist/shared.template.html
+          rm -rf dist/calc/test
+          touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publicar:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    needs: pruebas
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

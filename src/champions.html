@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Pok&eacute;mon Damage Calculator</title>
+    <title>Calculadora Champions</title>
+    <meta name="description" content="Calculadora de daño para Pokémon Champions (VGC), con toda la Pokédex para especular con la nueva regulación." />
     <link rel="icon" type="image/x-icon" href="./img/favicon.png">
     <link type="text/css" rel="stylesheet" href="./js/vendor/select2/select2.css" />
     <link type="text/css" rel="stylesheet" href="./css/main.css?" />
     <link type="text/css" rel="stylesheet" href="./css/vendor/bootstrap.css" />
     <link type="text/css" rel="stylesheet" href="./css/dark-theme.css?" id="dark-theme-styles">
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-26211653-3"></script>
+    <script>
+        // Sin analíticas: gtag queda vacío para el código heredado de Smogon.
+        function gtag(){}
+    </script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -37,36 +40,38 @@
 
 <body class="dark-theme">
 
-<header>
-    <div class="nav-wrapper"><ul class="nav">
-        <li><a class="button nav-first" href="//pokemonshowdown.com/"><img src="./img/pokemonshowdownbeta.png" srcset="./img/pokemonshowdownbeta.png 1x, ./img/pokemonshowdownbeta@2x.png 2x" alt="Pok&eacute;mon Showdown" width="146" height="44" /> Home</a></li>
-        <li><a class="button" href="//pokemonshowdown.com/dex/">Pok&eacute;dex</a></li>
-        <li><a class="button" href="//replay.pokemonshowdown.com/">Replay</a></li>
-        <li><a class="button purplebutton" href="//smogon.com/dex/" target="_blank">Strategy</a></li>
-        <li><a class="button nav-last purplebutton" href="//smogon.com/forums/" target="_blank">Forum</a></li>
-        <li><a class="button greenbutton nav-first nav-last" href="//play.pokemonshowdown.com/">Play</a></li>
-    </ul></div>
+<header class="champ-header">
+    <span class="champ-brand">Calculadora Champions</span>
 </header>
 
 <!-- START WRAPPER -->
 <div class="wrapper">
 
-    <span class="title-text main-title-text">Pok&eacute;mon Damage Calculator</span>
+    <span class="title-text main-title-text">Champions Damage Calculator</span>
     <div aria-label="Settings" role="region">
         <span class="notationSelection" aria-labelledby="selectNotationInstruction" role="radiogroup" title="Select the output notation.">
             <span class="visually-hidden" id="selectNotationInstruction">Select the output notation.</span>
             <input class="notation visually-hidden" type="radio" name="notation" id="pixels" value="px" /><label class="btn btn-small btn-left" for="pixels">48th</label>
             <input class="notation visually-hidden" type="radio" name="notation" id="percentage" value="%" /><label class="btn btn-small btn-right" for="percentage">100%</label>
         </span>
-        <span class="modeSelection" aria-labelledby="selectModeInstruction" role="radiogroup" title="Select the calculator's mode of function.">
-            <span class="visually-hidden" id="selectModeInstruction">Select the calculator's mode of function.</span>
-            <input class="mode visually-hidden" type="radio" name="mode" id="one-vs-one"/><label class="btn btn-left btn-wide" for="one-vs-one">One vs One</label>
-            <input class="mode visually-hidden" type="radio" name="mode" id="one-vs-all" /><label class="btn btn-mid btn-wide" for="one-vs-all">One vs All</label>
-            <input class="mode visually-hidden" type="radio" name="mode" id="all-vs-one" /><label class="btn btn-mid btn-wide" for="all-vs-one">All vs One</label>
-            <input class="mode visually-hidden" type="radio" name="mode" id="champions" checked="checked"/><label class="btn btn-mid btn-wide" for="champions">Champions</label>
-            <input class="mode visually-hidden" type="radio" name="mode" id="randoms" /><label class="btn btn-mid btn-wide" for="randoms">Random Battles</label>
-            <input class="mode visually-hidden" type="radio" name="mode" id="oms" /><label class="btn btn-right btn-wide" for="oms">Other Metagames</label>
+        <!-- Esta calculadora es solo de Champions: el modo queda fijo (el código de Smogon lo consulta). -->
+        <input class="mode visually-hidden" type="radio" name="mode" id="champions" checked="checked" aria-hidden="true" tabindex="-1"/>
+    </div>
+    <div class="champ-bar" role="region" aria-label="Opciones de Champions">
+        <span class="champ-bar-group">
+            <label id="champ-lang-label" for="champ-lang">Idioma</label>
+            <select id="champ-lang">
+                <option value="latam">Español (Latinoamérica)</option>
+                <option value="esp">Español (España)</option>
+                <option value="en">English</option>
+            </select>
         </span>
+        <span class="champ-bar-group" role="radiogroup" aria-labelledby="champ-dex-label">
+            <span id="champ-dex-label">Pokédex</span>
+            <input class="visually-hidden" type="radio" name="champ-dex" id="champ-dex-legal" checked="checked" /><label class="btn btn-small btn-left" for="champ-dex-legal">Solo legales</label>
+            <input class="visually-hidden" type="radio" name="champ-dex" id="champ-dex-full" /><label class="btn btn-small btn-right" for="champ-dex-full">Dex completa (especulación)</label>
+        </span>
+        <span class="champ-bar-group champ-data" id="champ-data-info"></span>
     </div>
     <hr />
     <div aria-label="Move selection" class="move-result-group" role="region" title="Select a move to show detailed results.">
@@ -1279,17 +1284,9 @@
     </script>
     <script type="text/javascript" src="./calc/util.js?"></script>
     <script type="text/javascript" src="./calc/stats.js?"></script>
+    <script type="text/javascript" src="./calc/data/regulacion.js?"></script>
     <script type="text/javascript" src="./calc/data/species.js?"></script>
     <script type="text/javascript" src="./js/data/sets/champions.js"></script>
-    <script type="text/javascript" src="./js/data/sets/gen9.js?"></script>
-    <script type="text/javascript" src="./js/data/sets/gen8.js?"></script>
-    <script type="text/javascript" src="./js/data/sets/gen7.js?"></script>
-    <script type="text/javascript" src="./js/data/sets/gen6.js?"></script>
-    <script type="text/javascript" src="./js/data/sets/gen5.js?"></script>
-    <script type="text/javascript" src="./js/data/sets/gen4.js?"></script>
-    <script type="text/javascript" src="./js/data/sets/gen3.js?"></script>
-    <script type="text/javascript" src="./js/data/sets/gen2.js?"></script>
-    <script type="text/javascript" src="./js/data/sets/gen1.js?"></script>
     <script type="text/javascript" src="./calc/data/types.js?"></script>
     <script type="text/javascript" src="./calc/data/natures.js?"></script>
     <script type="text/javascript" src="./calc/data/abilities.js?"></script>
@@ -1310,17 +1307,20 @@
     <script type="text/javascript" src="./js/shared_controls.js?"></script>
     <script type="text/javascript" src="./js/index_randoms_controls.js?"></script>
     <script type="text/javascript" src="./js/moveset_import.js?"></script>
+    <script type="text/javascript" src="./js/data/champions-i18n.js?"></script>
+    <script type="text/javascript" src="./js/data/champions-learnsets.js?"></script>
+    <script type="text/javascript" src="./js/champions_extra.js?"></script>
 </div>
 <!-- END WRAPPER -->
 
-<div class="credits">Created by Honko; maintained by Austin, Kris, <a href="https://github.com/smogon/damage-calc/contributors" class="links-lighten" target="_blank">and others</a>.
-    <ul><li><a href="https://www.smogon.com/forums/threads/pok%C3%A9mon-showdown-damage-calculator.3593546/" class="links-lighten" target="_blank">Bug Reports</a></li>
-    <li><a href="https://github.com/smogon/damage-calc" class="links-lighten" target="_blank">GitHub repository</a></li></ul>
+<div class="credits">Calculadora Champions, proyecto personal sin fines de lucro. Basada en la
+    <a href="https://github.com/smogon/damage-calc" class="links-lighten" target="_blank" rel="noopener">calculadora de daño de Smogon</a>
+    (licencia MIT; creada por Honko y mantenida por Austin, Kris y colaboradores). Pokémon y sus nombres son marcas de Nintendo, Game Freak y The Pokémon Company.
 
     <select id="dark-theme-toggle">
-        <option value="">Auto dark theme</option>
-        <option value="false">Light theme</option>
-        <option value="true">Dark theme</option>
+        <option value="">Tema automático</option>
+        <option value="false">Tema claro</option>
+        <option value="true">Tema oscuro</option>
     </select>
     <script type="text/javascript" src="./js/dark-theme-toggle.js?"></script>
 </div>
