@@ -174,6 +174,65 @@ async function main() {
   fs.writeFileSync(path.join(root, 'src/js/data/champions-learnsets.js'),
     header + 'var CHAMPIONS_LEARNSETS = ' + JSON.stringify(learnsets) + ';\n');
 
+  // ---------- Índice del buscador de Pokémon ----------
+  // Habilidades: las de Champions cuando la especie está en el juego; si no, las
+  // de Showdown (@pkmn/dex, MIT). Learnsets de toda la saga (Showdown), para la
+  // dex completa y para los Pokémon nuevos cuyo learnset de Champions aún no se
+  // conoce. Siempre incluye la primera habilidad que usa el motor (así entran
+  // los cambios de regulacion.ts, como Water Compaction de Mega Heatran).
+  const {Dex} = require(path.join(root, 'calc/node_modules/@pkmn/dex'));
+  const champAbilities = JSON.parse(fs.readFileSync(path.join(fuentes, 'champions-abilities.json'), 'utf8'));
+  const champAbById = new Map(Object.entries(champAbilities).map(([n, a]) => [id(n), a]));
+  const moveIndex = new Map(moveNames.map((n, i) => [n, i]));
+  const ownLearnset = new Map();
+  async function rawLearnset(speciesId) {
+    if (ownLearnset.has(speciesId)) return ownLearnset.get(speciesId);
+    const data = await Dex.learnsets.get(speciesId);
+    const moves = new Set();
+    for (const m of Object.keys((data && data.learnset) || {})) {
+      const mv = moveById.get(m);
+      if (mv) moves.add(mv);
+    }
+    ownLearnset.set(speciesId, moves);
+    return moves;
+  }
+  /** Lo que aprende una forma: lo suyo, lo de su forma base y lo de sus preevoluciones. */
+  async function fullLearnset(name) {
+    const out = new Set();
+    let s = Dex.species.get(name);
+    const seen = new Set();
+    while (s && s.exists && !seen.has(s.id)) {
+      seen.add(s.id);
+      for (const m of await rawLearnset(s.id)) out.add(m);
+      const base = s.changesFrom || (s.battleOnly && typeof s.battleOnly === 'string' ? s.battleOnly : null) ||
+        (s.baseSpecies !== s.name && !(await rawLearnset(s.id)).size ? s.baseSpecies : null);
+      if (base && !seen.has(id(base))) {
+        for (const m of await fullLearnset(base)) out.add(m);
+      }
+      s = s.prevo ? Dex.species.get(s.prevo) : null;
+    }
+    return out;
+  }
+  const dexAbilities = {};
+  const dexLearnsets = {};
+  for (const name of Object.keys(SPECIES[0])) {
+    const engineAbility = SPECIES[0][name].abilities && SPECIES[0][name].abilities[0];
+    const fromChampions = champAbById.get(id(name)) || champAbById.get(id(FORMAS[name] || name));
+    const s = Dex.species.get(name);
+    const fromDex = s && s.exists ? Object.values(s.abilities) : [];
+    // Una Mega tiene una sola habilidad: la que usa el motor (con los cambios de la regulación).
+    const list = /-Mega/.test(name) ? [engineAbility] :
+      [...new Set([engineAbility, ...(fromChampions || fromDex)].filter(Boolean))];
+    dexAbilities[name] = list;
+    const moves = await fullLearnset(name);
+    if (learnsets[name]) for (const m of learnsets[name]) moves.add(m);
+    if (moves.size) dexLearnsets[name] = [...moves].map(m => moveIndex.get(m)).sort((a, b) => a - b);
+  }
+  fs.writeFileSync(path.join(root, 'src/js/data/champions-dex.js'),
+    header + 'var CHAMPIONS_DEX = ' + JSON.stringify({moves: moveNames, abilities: dexAbilities, learnsets: dexLearnsets}) + ';\n');
+  console.log('Índice del buscador:', Object.keys(dexAbilities).length, 'especies,',
+    Object.keys(dexLearnsets).length, 'con learnset de la saga');
+
   console.log('Traducciones (latam):', Object.fromEntries(Object.entries(i18n.latam).map(([k, v]) => [k, Object.keys(v).length])));
   console.log('Sin traducción:', Object.fromEntries(Object.entries(missing).map(([k, v]) => [k, v.length])));
   console.log('Learnsets:', Object.keys(learnsets).length, 'especies');

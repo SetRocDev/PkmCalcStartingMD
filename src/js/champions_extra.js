@@ -10,7 +10,7 @@
  *
  * Se carga después de shared_controls.js e index_randoms_controls.js.
  */
-/* global $, calc, WeakMap, pokedex:true, setdex, moves, items:true, abilities:true,
+/* global $, calc, WeakMap, CHAMPIONS_DEX, pokedex:true, setdex, moves, items:true, abilities:true,
    getSetOptions:true, getSelectOptions, CHAMPIONS_I18N, CHAMPIONS_LEARNSETS */
 (function () {
 	'use strict';
@@ -400,9 +400,28 @@
 	/** Learnset de Champions de una forma (o de su especie base). null si no se conoce. */
 	function learnsetOf(name) {
 		var seen = {};
+		var first = name;
 		while (name && !seen[name]) {
 			seen[name] = true;
 			if (CHAMPIONS_LEARNSETS[name]) return CHAMPIONS_LEARNSETS[name];
+			var data = pokedex[name];
+			name = data && data.baseSpecies;
+		}
+		// Pokémon recién llegados cuyo learnset de Champions aún no se publica:
+		// lo que aprende en la saga, limitado a los movimientos que existen en Champions.
+		var saga = sagaLearnsetOf(first);
+		if (saga) return saga.filter(function (m) { return LEGAL.moves[m]; });
+		return null;
+	}
+
+	/** Lo que aprende en toda la saga (Showdown), o null si no se conoce. */
+	function sagaLearnsetOf(name) {
+		if (typeof CHAMPIONS_DEX === 'undefined') return null;
+		var seen = {};
+		while (name && !seen[name]) {
+			seen[name] = true;
+			var idx = CHAMPIONS_DEX.learnsets[name];
+			if (idx) return idx.map(function (i) { return CHAMPIONS_DEX.moves[i]; });
 			var data = pokedex[name];
 			name = data && data.baseSpecies;
 		}
@@ -528,5 +547,8 @@
 	});
 
 	// Para las pruebas automáticas.
-	window.ChampionsCalc = {state: state, learnsetOf: learnsetOf, translateResult: translateResult, tr: tr};
+	window.ChampionsCalc = {
+		state: state, LEGAL: LEGAL, learnsetOf: learnsetOf, sagaLearnsetOf: sagaLearnsetOf,
+		translateResult: translateResult, tr: tr, UI_ES: UI_ES,
+	};
 })();

@@ -133,6 +133,52 @@ function check(name, ok, detail) {
   });
   check('importar un paste de Showdown agrega el set', imported.length > 0, imported);
 
+  // Buscador de Pokémon (como el de Showdown): por nombre, tipo, habilidad y movimiento.
+  async function search(side, steps) {
+    await page.evaluate(() => { if (window.ChampionsSearch) window.ChampionsSearch.ui.filters.length = 0; });
+    await page.click(side + ' .champ-search-btn');
+    for (const s of steps) {
+      await page.fill('#champ-search-input', s.text);
+      if (s.enter) await page.press('#champ-search-input', 'Enter');
+    }
+    return page.evaluate(() => ({
+      names: $('#champ-search tbody tr[data-name]').map((i, e) => e.getAttribute('data-name')).get(),
+      filters: window.ChampionsSearch.ui.filters.map(f => f.kind + ':' + f.value),
+    }));
+  }
+  const fire = await search('#p1', [{text: 'Fire', enter: true}, {text: 'Intimidate', enter: true}]);
+  check('buscador: tipo Fuego + Intimidación da Incineroar y no Garchomp',
+    fire.names.includes('Incineroar') && !fire.names.includes('Garchomp') &&
+    fire.filters.join() === 'type:Fire,ability:Intimidate', fire);
+  check('buscador: con filtro de tipo todos son de ese tipo', await page.evaluate(() =>
+    $('#champ-search tbody tr[data-name]').get().every(e => pokedex[e.getAttribute('data-name')].types.includes('Fire'))));
+  await page.press('#champ-search-input', 'Escape');
+  const legalMoon = await search('#p1', [{text: 'Moonblast', enter: true}]);
+  check('buscador legal: Moonblast con learnset de Champions (Gardevoir sí, Flutter Mane no)',
+    legalMoon.names.includes('Gardevoir') && !legalMoon.names.includes('Flutter Mane'), legalMoon.names.slice(0, 10));
+  await page.press('#champ-search-input', 'Escape');
+  await page.click('label[for="champ-dex-full"]');
+  const fullMoon = await search('#p1', [{text: 'Moonblast', enter: true}]);
+  check('buscador dex completa: Moonblast incluye a Flutter Mane', fullMoon.names.includes('Flutter Mane'),
+    fullMoon.names.length);
+  await page.press('#champ-search-input', 'Escape');
+  await page.click('label[for="champ-dex-legal"]');
+  await search('#p1', []);
+  await page.click('#champ-search th[data-sort="sp"]');
+  const speeds = await page.evaluate(() =>
+    $('#champ-search tbody tr[data-name]').slice(0, 5).map((i, e) => pokedex[e.getAttribute('data-name')].bs.sp).get());
+  check('buscador: ordenar por Velocidad (mayor primero)', speeds.every((v, i) => !i || speeds[i - 1] >= v), speeds);
+  await page.press('#champ-search-input', 'Escape');
+  await search('#p2', [{text: 'dondozo'}]);
+  await page.click('#champ-search tbody tr[data-name="Dondozo"]');
+  const picked = await page.evaluate(() => ({
+    shown: $('#p2 .select2-container.set-selector .select2-chosen').text(),
+    type: $('#p2 .type1').val(),
+    closed: $('#champ-search').prop('hidden'),
+  }));
+  check('buscador: elegir una fila carga el Pokémon y el selector lo muestra',
+    /^Dondozo/.test(picked.shown) && picked.type === 'Water' && picked.closed, picked);
+
   check('sin errores de JavaScript en la página', errors.length === 0, errors);
   await browser.close();
   server.close();

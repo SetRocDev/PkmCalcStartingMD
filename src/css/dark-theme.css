@@ -204,3 +204,12 @@ input.select2-input {
 .locked-weather:checked + .btn:hover {
     background: #00867b;
 }
+/* Buscador de Pokémon (Calculadora Champions): esta hoja solo está activa en tema oscuro. */
+.champ-search-box {
+    --cs-bg: #1f2330;
+    --cs-fg: #e7eaf2;
+    --cs-line: #3a4154;
+    --cs-row: #262b3a;
+    --cs-hover: #33405e;
+    --cs-chip: #323a4f;
+}

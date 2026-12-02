@@ -736,3 +736,202 @@ table.field {
     font-size: 12px;
     opacity: 0.8;
 }
+
+/* ---------- Buscador de Pokémon (Calculadora Champions) ---------- */
+.champ-search-btn {
+    width: auto;
+    margin: 6px 0 2px;
+    padding: 3px 12px;
+    font-size: 13px;
+}
+body.champ-search-open {
+    overflow: hidden;
+}
+.champ-search {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+}
+.champ-search[hidden] {
+    display: none;
+}
+.champ-search-box {
+    --cs-bg: #f4f6fb;
+    --cs-fg: #1d2330;
+    --cs-line: #c9d0de;
+    --cs-row: #ffffff;
+    --cs-hover: #dde7fb;
+    --cs-chip: #e3e8f2;
+    background: var(--cs-bg);
+    color: var(--cs-fg);
+    width: 100%;
+    max-width: 980px;
+    max-height: calc(100vh - 48px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    padding: 14px;
+    box-sizing: border-box;
+}
+.champ-search-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+.champ-search-close {
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+#champ-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 1px solid var(--cs-line);
+    border-radius: 6px;
+    background: var(--cs-row);
+    color: var(--cs-fg);
+}
+.champ-search-filters,
+.champ-search-suggest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+.champ-search-filters:empty,
+.champ-search-suggest:empty {
+    display: none;
+}
+.champ-filter,
+.champ-suggestion {
+    border: 1px solid var(--cs-line);
+    background: var(--cs-chip);
+    color: var(--cs-fg);
+    border-radius: 14px;
+    padding: 3px 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.champ-filter {
+    background: #3d6fd8;
+    border-color: #3d6fd8;
+    color: #fff;
+}
+.champ-suggestion-kind {
+    opacity: 0.7;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+.champ-search-count {
+    font-size: 12px;
+    opacity: 0.75;
+    margin: 8px 0 4px;
+}
+.champ-search-table-wrap {
+    overflow: auto;
+    border: 1px solid var(--cs-line);
+    border-radius: 6px;
+    min-height: 120px;
+}
+.champ-search-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.champ-search-table th {
+    position: sticky;
+    top: 0;
+    background: var(--cs-chip);
+    text-align: left;
+    padding: 6px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+}
+.champ-search-table th:not([data-sort]) {
+    cursor: default;
+}
+.champ-search-table td {
+    padding: 5px 8px;
+    border-top: 1px solid var(--cs-line);
+    background: var(--cs-row);
+    vertical-align: middle;
+}
+.champ-search-table tbody tr {
+    cursor: pointer;
+}
+.champ-search-table tbody tr:hover td,
+.champ-search-table tbody tr:focus td {
+    background: var(--cs-hover);
+    outline: none;
+}
+.champ-search-table .champ-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.champ-name {
+    font-weight: bold;
+    white-space: nowrap;
+}
+.champ-name small {
+    font-weight: normal;
+}
+.champ-bst {
+    font-weight: bold;
+}
+.champ-legal {
+    color: #2e9e57;
+    font-size: 12px;
+}
+.champ-type {
+    display: inline-block;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+    margin: 1px 0;
+}
+.champ-col-abilities {
+    font-size: 12px;
+}
+.champ-empty td {
+    text-align: center;
+    padding: 20px;
+    cursor: default;
+}
+@media (max-width: 640px) {
+    .champ-search {
+        padding: 8px;
+    }
+    .champ-search-box {
+        max-height: calc(100vh - 16px);
+        padding: 10px;
+    }
+    .champ-col-abilities {
+        display: none;
+    }
+    .champ-search-table {
+        font-size: 12px;
+    }
+    .champ-search-table th,
+    .champ-search-table td {
+        padding: 4px 5px;
+    }
+}

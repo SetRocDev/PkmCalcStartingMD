@@ -1,0 +1,1624 @@
+{
+"Venusaur": [
+"Overgrow",
+"Chlorophyll"
+],
+"Venusaur-Mega": [
+"Thick Fat"
+],
+"Charizard": [
+"Blaze",
+"Solar Power"
+],
+"Charizard-Mega X": [
+"Tough Claws"
+],
+"Charizard-Mega Y": [
+"Drought"
+],
+"Blastoise": [
+"Torrent",
+"Rain Dish"
+],
+"Blastoise-Mega": [
+"Mega Launcher"
+],
+"Beedrill": [
+"Swarm",
+"Sniper"
+],
+"Beedrill-Mega": [
+"Adaptability"
+],
+"Pidgeot": [
+"Keen Eye",
+"Tangled Feet",
+"Big Pecks"
+],
+"Pidgeot-Mega": [
+"No Guard"
+],
+"Arbok": [
+"Intimidate",
+"Shed Skin",
+"Unnerve"
+],
+"Pikachu": [
+"Static",
+"Lightning Rod"
+],
+"Raichu": [
+"Static",
+"Lightning Rod"
+],
+"Raichu-Alola": [
+"Surge Surfer"
+],
+"Raichu-Mega X": [
+"Electric Surge"
+],
+"Raichu-Mega Y": [
+"No Guard"
+],
+"Clefable": [
+"Cute Charm",
+"Magic Guard",
+"Unaware"
+],
+"Clefable-Mega": [
+"Magic Bounce"
+],
+"Ninetales": [
+"Flash Fire",
+"Drought"
+],
+"Ninetales-Alola": [
+"Snow Cloak",
+"Snow Warning"
+],
+"Wigglytuff": [
+"Cute Charm",
+"Competitive",
+"Frisk"
+],
+"Vileplume": [
+"Chlorophyll",
+"Effect Spore"
+],
+"Persian": [
+"Limber",
+"Technician",
+"Unnerve"
+],
+"Persian-Alola": [
+"Fur Coat",
+"Technician",
+"Rattled"
+],
+"Arcanine": [
+"Intimidate",
+"Flash Fire",
+"Justified"
+],
+"Arcanine-Hisui": [
+"Intimidate",
+"Flash Fire",
+"Rock Head"
+],
+"Alakazam": [
+"Synchronize",
+"Inner Focus",
+"Magic Guard"
+],
+"Alakazam-Mega": [
+"Trace"
+],
+"Machamp": [
+"Guts",
+"No Guard",
+"Steadfast"
+],
+"Victreebel": [
+"Chlorophyll",
+"Gluttony"
+],
+"Victreebel-Mega": [
+"Innards Out"
+],
+"Slowbro": [
+"Oblivious",
+"Own Tempo",
+"Regenerator"
+],
+"Slowbro-Mega": [
+"Shell Armor"
+],
+"Slowbro-Galar": [
+"Quick Draw",
+"Own Tempo",
+"Regenerator"
+],
+"Farfetch’d": [
+"Keen Eye",
+"Inner Focus",
+"Defiant"
+],
+"Gengar": [
+"Cursed Body"
+],
+"Gengar-Mega": [
+"Shadow Tag"
+],
+"Kangaskhan": [
+"Early Bird",
+"Scrappy",
+"Inner Focus"
+],
+"Kangaskhan-Mega": [
+"Parental Bond"
+],
+"Starmie": [
+"Illuminate",
+"Natural Cure",
+"Analytic"
+],
+"Starmie-Mega": [
+"Huge Power"
+],
+"Mr. Mime": [
+"Soundproof",
+"Filter",
+"Technician"
+],
+"Pinsir": [
+"Hyper Cutter",
+"Mold Breaker",
+"Moxie"
+],
+"Pinsir-Mega": [
+"Aerilate"
+],
+"Tauros": [
+"Intimidate",
+"Anger Point",
+"Sheer Force"
+],
+"Tauros-Paldea Combat": [
+"Intimidate",
+"Anger Point",
+"Cud Chew"
+],
+"Tauros-Paldea Blaze": [
+"Intimidate",
+"Anger Point",
+"Cud Chew"
+],
+"Tauros-Paldea Aqua": [
+"Intimidate",
+"Anger Point",
+"Cud Chew"
+],
+"Gyarados": [
+"Intimidate",
+"Moxie"
+],
+"Gyarados-Mega": [
+"Mold Breaker"
+],
+"Ditto": [
+"Limber",
+"Imposter"
+],
+"Vaporeon": [
+"Water Absorb",
+"Hydration"
+],
+"Jolteon": [
+"Volt Absorb",
+"Quick Feet"
+],
+"Flareon": [
+"Flash Fire",
+"Guts"
+],
+"Aerodactyl": [
+"Rock Head",
+"Pressure",
+"Unnerve"
+],
+"Aerodactyl-Mega": [
+"Tough Claws"
+],
+"Snorlax": [
+"Immunity",
+"Thick Fat",
+"Gluttony"
+],
+"Dragonite": [
+"Inner Focus",
+"Multiscale"
+],
+"Dragonite-Mega": [
+"Multiscale"
+],
+"Meganium": [
+"Overgrow",
+"Leaf Guard"
+],
+"Meganium-Mega": [
+"315"
+],
+"Typhlosion": [
+"Blaze",
+"Flash Fire"
+],
+"Typhlosion-Hisui": [
+"Blaze",
+"Frisk"
+],
+"Feraligatr": [
+"Torrent",
+"Sheer Force"
+],
+"Feraligatr-Mega": [
+"312"
+],
+"Ariados": [
+"Swarm",
+"Insomnia",
+"Sniper"
+],
+"Ampharos": [
+"Static",
+"Plus"
+],
+"Ampharos-Mega": [
+"Mold Breaker"
+],
+"Azumarill": [
+"Thick Fat",
+"Huge Power",
+"Sap Sipper"
+],
+"Politoed": [
+"Water Absorb",
+"Damp",
+"Drizzle"
+],
+"Espeon": [
+"Synchronize",
+"Magic Bounce"
+],
+"Umbreon": [
+"Synchronize",
+"Inner Focus"
+],
+"Slowking": [
+"Oblivious",
+"Own Tempo",
+"Regenerator"
+],
+"Slowking-Galar": [
+"Curious Medicine",
+"Own Tempo",
+"Regenerator"
+],
+"Forretress": [
+"Sturdy",
+"Overcoat"
+],
+"Steelix": [
+"Rock Head",
+"Sturdy",
+"Sheer Force"
+],
+"Steelix-Mega": [
+"Sand Force"
+],
+"Qwilfish": [
+"Poison Point",
+"Swift Swim",
+"Intimidate"
+],
+"Scizor": [
+"Swarm",
+"Technician",
+"Light Metal"
+],
+"Scizor-Mega": [
+"Technician"
+],
+"Heracross": [
+"Swarm",
+"Guts",
+"Moxie"
+],
+"Heracross-Mega": [
+"Skill Link"
+],
+"Skarmory": [
+"Keen Eye",
+"Sturdy",
+"Weak Armor"
+],
+"Skarmory-Mega": [
+"Stalwart"
+],
+"Houndoom": [
+"Early Bird",
+"Flash Fire",
+"Unnerve"
+],
+"Houndoom-Mega": [
+"Solar Power"
+],
+"Tyranitar": [
+"Sand Stream",
+"Unnerve"
+],
+"Tyranitar-Mega": [
+"Sand Stream"
+],
+"Sceptile": [
+"Overgrow",
+"Unburden"
+],
+"Sceptile-Mega": [
+"Lightning Rod"
+],
+"Blaziken": [
+"Blaze",
+"Speed Boost"
+],
+"Blaziken-Mega": [
+"Speed Boost"
+],
+"Swampert": [
+"Torrent",
+"Damp"
+],
+"Swampert-Mega": [
+"Swift Swim"
+],
+"Pelipper": [
+"Keen Eye",
+"Drizzle",
+"Rain Dish"
+],
+"Gardevoir": [
+"Synchronize",
+"Trace",
+"Telepathy"
+],
+"Gardevoir-Mega": [
+"Pixilate"
+],
+"Sableye": [
+"Keen Eye",
+"Stall",
+"Prankster"
+],
+"Sableye-Mega": [
+"Magic Bounce"
+],
+"Mawile": [
+"Hyper Cutter",
+"Intimidate",
+"Sheer Force"
+],
+"Mawile-Mega": [
+"Huge Power"
+],
+"Aggron": [
+"Sturdy",
+"Rock Head",
+"Heavy Metal"
+],
+"Aggron-Mega": [
+"Filter"
+],
+"Medicham": [
+"Pure Power",
+"Telepathy"
+],
+"Medicham-Mega": [
+"Pure Power"
+],
+"Manectric": [
+"Static",
+"Lightning Rod",
+"Minus"
+],
+"Manectric-Mega": [
+"Intimidate"
+],
+"Swalot": [
+"Liquid Ooze",
+"Sticky Hold",
+"Gluttony"
+],
+"Sharpedo": [
+"Rough Skin",
+"Speed Boost"
+],
+"Sharpedo-Mega": [
+"Strong Jaw"
+],
+"Camerupt": [
+"Magma Armor",
+"Solid Rock",
+"Anger Point"
+],
+"Camerupt-Mega": [
+"Sheer Force"
+],
+"Torkoal": [
+"White Smoke",
+"Drought",
+"Shell Armor"
+],
+"Altaria": [
+"Natural Cure",
+"Cloud Nine"
+],
+"Altaria-Mega": [
+"Pixilate"
+],
+"Milotic": [
+"Marvel Scale",
+"Competitive",
+"Cute Charm"
+],
+"Castform": [
+"Forecast"
+],
+"Castform-Sunny": [
+"Forecast"
+],
+"Castform-Rainy": [
+"Forecast"
+],
+"Castform-Snowy": [
+"Forecast"
+],
+"Banette": [
+"Insomnia",
+"Frisk",
+"Cursed Body"
+],
+"Banette-Mega": [
+"Prankster"
+],
+"Chimecho": [
+"Levitate"
+],
+"Chimecho-Mega": [
+"Levitate"
+],
+"Absol": [
+"Pressure",
+"Super Luck",
+"Justified"
+],
+"Absol-Mega": [
+"Magic Bounce"
+],
+"Absol-Mega Z": [
+"Sharpness"
+],
+"Glalie": [
+"Inner Focus",
+"Ice Body",
+"Moody"
+],
+"Glalie-Mega": [
+"Refrigerate"
+],
+"Salamence": [
+"Intimidate",
+"Moxie"
+],
+"Salamence-Mega": [
+"Aerilate"
+],
+"Metagross": [
+"Clear Body",
+"Light Metal"
+],
+"Metagross-Mega": [
+"Tough Claws"
+],
+"Torterra": [
+"Overgrow",
+"Shell Armor"
+],
+"Infernape": [
+"Blaze",
+"Iron Fist"
+],
+"Empoleon": [
+"Torrent",
+"Competitive"
+],
+"Staraptor": [
+"Intimidate",
+"Reckless"
+],
+"Staraptor-Mega": [
+"Contrary"
+],
+"Luxray": [
+"Rivalry",
+"Intimidate",
+"Guts"
+],
+"Roserade": [
+"Natural Cure",
+"Poison Point",
+"Technician"
+],
+"Rampardos": [
+"Mold Breaker",
+"Sheer Force"
+],
+"Bastiodon": [
+"Sturdy",
+"Soundproof"
+],
+"Lopunny": [
+"Cute Charm",
+"Klutz",
+"Limber"
+],
+"Lopunny-Mega": [
+"Scrappy"
+],
+"Spiritomb": [
+"Pressure",
+"Infiltrator"
+],
+"Garchomp": [
+"Sand Veil",
+"Rough Skin"
+],
+"Garchomp-Mega": [
+"Sand Force"
+],
+"Garchomp-Mega Z": [
+"Levitate"
+],
+"Lucario": [
+"Steadfast",
+"Inner Focus",
+"Justified"
+],
+"Lucario-Mega": [
+"Adaptability"
+],
+"Lucario-Mega Z": [
+"Aura Guard"
+],
+"Hippowdon": [
+"Sand Stream",
+"Sand Force"
+],
+"Toxicroak": [
+"Anticipation",
+"Dry Skin",
+"Poison Touch"
+],
+"Abomasnow": [
+"Snow Warning",
+"Soundproof"
+],
+"Abomasnow-Mega": [
+"Snow Warning"
+],
+"Weavile": [
+"Pressure",
+"Pickpocket"
+],
+"Rhyperior": [
+"Lightning Rod",
+"Solid Rock",
+"Reckless"
+],
+"Leafeon": [
+"Leaf Guard",
+"Chlorophyll"
+],
+"Glaceon": [
+"Snow Cloak",
+"Ice Body"
+],
+"Gliscor": [
+"Hyper Cutter",
+"Sand Veil",
+"Poison Heal"
+],
+"Mamoswine": [
+"Oblivious",
+"Snow Cloak",
+"Thick Fat"
+],
+"Gallade": [
+"Steadfast",
+"Sharpness",
+"Justified"
+],
+"Gallade-Mega": [
+"Inner Focus"
+],
+"Froslass": [
+"Snow Cloak",
+"Cursed Body"
+],
+"Froslass-Mega": [
+"Snow Warning"
+],
+"Rotom": [
+"Levitate"
+],
+"Rotom-Heat": [
+"Levitate"
+],
+"Rotom-Wash": [
+"Levitate"
+],
+"Rotom-Frost": [
+"Levitate"
+],
+"Rotom-Fan": [
+"Levitate"
+],
+"Rotom-Mow": [
+"Levitate"
+],
+"Serperior": [
+"Overgrow",
+"Contrary"
+],
+"Emboar": [
+"Blaze",
+"Reckless"
+],
+"Emboar-Mega": [
+"Mold Breaker"
+],
+"Samurott": [
+"Torrent",
+"Shell Armor"
+],
+"Samurott-Hisui": [
+"Torrent",
+"Sharpness"
+],
+"Watchog": [
+"Illuminate",
+"Keen Eye",
+"Analytic"
+],
+"Liepard": [
+"Limber",
+"Unburden",
+"Prankster"
+],
+"Simisage": [
+"Gluttony",
+"Overgrow"
+],
+"Simisear": [
+"Gluttony",
+"Blaze"
+],
+"Simipour": [
+"Gluttony",
+"Torrent"
+],
+"Musharna": [
+"Forewarn",
+"Synchronize",
+"Telepathy"
+],
+"Excadrill": [
+"Sand Rush",
+"Sand Force",
+"Mold Breaker"
+],
+"Excadrill-Mega": [
+"311"
+],
+"Audino": [
+"Healer",
+"Regenerator",
+"Klutz"
+],
+"Audino-Mega": [
+"Healer"
+],
+"Conkeldurr": [
+"Guts",
+"Sheer Force",
+"Iron Fist"
+],
+"Scolipede": [
+"Poison Point",
+"Swarm",
+"Speed Boost"
+],
+"Scolipede-Mega": [
+"Shell Armor"
+],
+"Whimsicott": [
+"Prankster",
+"Infiltrator",
+"Chlorophyll"
+],
+"Krookodile": [
+"Intimidate",
+"Moxie",
+"Anger Point"
+],
+"Scrafty": [
+"Shed Skin",
+"Moxie",
+"Intimidate"
+],
+"Scrafty-Mega": [
+"Intimidate"
+],
+"Cofagrigus": [
+"Mummy"
+],
+"Garbodor": [
+"Stench",
+"Weak Armor",
+"Aftermath"
+],
+"Zoroark": [
+"Illusion"
+],
+"Zoroark-Hisui": [
+"Illusion"
+],
+"Reuniclus": [
+"Overcoat",
+"Magic Guard",
+"Regenerator"
+],
+"Vanilluxe": [
+"Ice Body",
+"Snow Warning",
+"Weak Armor"
+],
+"Emolga": [
+"Static",
+"Motor Drive"
+],
+"Eelektross": [
+"Levitate"
+],
+"Eelektross-Mega": [
+"Eelevate"
+],
+"Chandelure": [
+"Flash Fire",
+"Flame Body",
+"Infiltrator"
+],
+"Chandelure-Mega": [
+"Infiltrator"
+],
+"Beartic": [
+"Snow Cloak",
+"Slush Rush",
+"Swift Swim"
+],
+"Stunfisk": [
+"Static",
+"Limber",
+"Sand Veil"
+],
+"Stunfisk-Galar": [
+"Mimicry"
+],
+"Golurk": [
+"Iron Fist",
+"Klutz",
+"No Guard"
+],
+"Golurk-Mega": [
+"Unseen Fist"
+],
+"Hydreigon": [
+"Levitate"
+],
+"Volcarona": [
+"Flame Body",
+"Swarm"
+],
+"Chesnaught": [
+"Overgrow",
+"Bulletproof"
+],
+"Chesnaught-Mega": [
+"Bulletproof"
+],
+"Delphox": [
+"Blaze",
+"Magician"
+],
+"Delphox-Mega": [
+"Levitate"
+],
+"Greninja": [
+"Torrent",
+"Protean"
+],
+"Greninja-Mega": [
+"Protean"
+],
+"Diggersby": [
+"Pickup",
+"Cheek Pouch",
+"Huge Power"
+],
+"Talonflame": [
+"Flame Body",
+"Gale Wings"
+],
+"Vivillon": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Polar": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Tundra": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Continental": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Garden": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Elegant": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Meadow": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Modern": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Marine": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Archipelago": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-High Plains": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Sandstorm": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-River": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Monsoon": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Savanna": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Sun": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Ocean": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Jungle": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Fancy": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Vivillon-Poké Ball": [
+"Shield Dust",
+"Compound Eyes",
+"Friend Guard"
+],
+"Pyroar": [
+"Rivalry",
+"Unnerve",
+"Moxie"
+],
+"Pyroar-Mega": [
+"Fire Mane"
+],
+"Floette-Eternal": [
+"Flower Veil",
+"Symbiosis"
+],
+"Floette-Mega": [
+"Fairy Aura"
+],
+"Florges": [
+"Flower Veil",
+"Symbiosis"
+],
+"Florges-Yellow": [
+"Flower Veil",
+"Symbiosis"
+],
+"Florges-Orange": [
+"Flower Veil",
+"Symbiosis"
+],
+"Florges-Blue": [
+"Flower Veil",
+"Symbiosis"
+],
+"Florges-White": [
+"Flower Veil",
+"Symbiosis"
+],
+"Gogoat": [
+"Sap Sipper",
+"Grass Pelt"
+],
+"Pangoro": [
+"Iron Fist",
+"Mold Breaker",
+"Scrappy"
+],
+"Furfrou": [
+"Fur Coat"
+],
+"Furfrou-Heart": [
+"Fur Coat"
+],
+"Furfrou-Star": [
+"Fur Coat"
+],
+"Furfrou-Diamond": [
+"Fur Coat"
+],
+"Furfrou-Debutante": [
+"Fur Coat"
+],
+"Furfrou-Matron": [
+"Fur Coat"
+],
+"Furfrou-Dandy": [
+"Fur Coat"
+],
+"Furfrou-La Reine": [
+"Fur Coat"
+],
+"Furfrou-Kabuki": [
+"Fur Coat"
+],
+"Furfrou-Pharaoh": [
+"Fur Coat"
+],
+"Meowstic": [
+"Keen Eye",
+"Infiltrator",
+"Prankster"
+],
+"Meowstic-F": [
+"Keen Eye",
+"Infiltrator",
+"Competitive"
+],
+"Meowstic-M-Mega": [
+"Trace"
+],
+"Meowstic-F-Mega": [
+"Trace"
+],
+"Aegislash": [
+"Stance Change"
+],
+"Aegislash-Blade": [
+"Stance Change"
+],
+"Aromatisse": [
+"Healer",
+"Aroma Veil"
+],
+"Slurpuff": [
+"Sweet Veil",
+"Unburden"
+],
+"Malamar": [
+"Contrary",
+"Suction Cups",
+"Infiltrator"
+],
+"Malamar-Mega": [
+"Contrary"
+],
+"Barbaracle": [
+"Tough Claws",
+"Sniper",
+"Pickpocket"
+],
+"Barbaracle-Mega": [
+"Tough Claws"
+],
+"Dragalge": [
+"Poison Point",
+"Poison Touch",
+"Adaptability"
+],
+"Dragalge-Mega": [
+"Regenerator"
+],
+"Clawitzer": [
+"Mega Launcher"
+],
+"Heliolisk": [
+"Dry Skin",
+"Sand Veil",
+"Solar Power"
+],
+"Tyrantrum": [
+"Strong Jaw",
+"Rock Head"
+],
+"Aurorus": [
+"Refrigerate",
+"Snow Warning"
+],
+"Sylveon": [
+"Cute Charm",
+"Pixilate"
+],
+"Hawlucha": [
+"Limber",
+"Unburden",
+"Mold Breaker"
+],
+"Hawlucha-Mega": [
+"No Guard"
+],
+"Dedenne": [
+"Cheek Pouch",
+"Pickup",
+"Plus"
+],
+"Goodra": [
+"Sap Sipper",
+"Hydration",
+"Gooey"
+],
+"Goodra-Hisui": [
+"Sap Sipper",
+"Shell Armor",
+"Gooey"
+],
+"Klefki": [
+"Prankster",
+"Magician"
+],
+"Trevenant": [
+"Natural Cure",
+"Frisk",
+"Harvest"
+],
+"Gourgeist": [
+"Pickup",
+"Frisk",
+"Insomnia"
+],
+"Gourgeist-Small": [
+"Pickup",
+"Frisk",
+"Insomnia"
+],
+"Gourgeist-Large": [
+"Pickup",
+"Frisk",
+"Insomnia"
+],
+"Gourgeist-Jumbo": [
+"Pickup",
+"Frisk",
+"Insomnia"
+],
+"Avalugg": [
+"Own Tempo",
+"Ice Body",
+"Sturdy"
+],
+"Avalugg-Hisui": [
+"Strong Jaw",
+"Ice Body",
+"Sturdy"
+],
+"Noivern": [
+"Frisk",
+"Infiltrator",
+"Telepathy"
+],
+"Decidueye": [
+"Overgrow",
+"Long Reach"
+],
+"Decidueye-Hisui": [
+"Overgrow",
+"Scrappy"
+],
+"Incineroar": [
+"Blaze",
+"Intimidate"
+],
+"Primarina": [
+"Torrent",
+"Liquid Voice"
+],
+"Toucannon": [
+"Keen Eye",
+"Skill Link",
+"Sheer Force"
+],
+"Crabominable": [
+"Hyper Cutter",
+"Iron Fist",
+"Anger Point"
+],
+"Crabominable-Mega": [
+"Iron Fist"
+],
+"Lycanroc": [
+"Keen Eye",
+"Sand Rush",
+"Steadfast"
+],
+"Lycanroc-Midnight": [
+"Keen Eye",
+"Vital Spirit",
+"No Guard"
+],
+"Lycanroc-Dusk": [
+"Tough Claws"
+],
+"Toxapex": [
+"Merciless",
+"Limber",
+"Regenerator"
+],
+"Mudsdale": [
+"Own Tempo",
+"Stamina",
+"Inner Focus"
+],
+"Araquanid": [
+"Water Bubble",
+"Water Absorb"
+],
+"Salazzle": [
+"Corrosion",
+"Oblivious"
+],
+"Tsareena": [
+"Leaf Guard",
+"Queenly Majesty",
+"Sweet Veil"
+],
+"Oranguru": [
+"Inner Focus",
+"Telepathy",
+"Symbiosis"
+],
+"Passimian": [
+"Receiver",
+"Defiant"
+],
+"Golisopod": [
+"Emergency Exit"
+],
+"Golisopod-Mega": [
+"Tough Claws"
+],
+"Mimikyu": [
+"Disguise"
+],
+"Mimikyu-Busted": [
+"Disguise"
+],
+"Drampa": [
+"Berserk",
+"Sap Sipper",
+"Cloud Nine"
+],
+"Drampa-Mega": [
+"Berserk"
+],
+"Kommo-o": [
+"Bulletproof",
+"Soundproof",
+"Overcoat"
+],
+"Rillaboom": [
+"Overgrow",
+"Grassy Surge"
+],
+"Cinderace": [
+"Blaze",
+"Libero"
+],
+"Inteleon": [
+"Torrent",
+"Sniper"
+],
+"Corviknight": [
+"Pressure",
+"Unnerve",
+"Mirror Armor"
+],
+"Thievul": [
+"Run Away",
+"Unburden",
+"Stakeout"
+],
+"Flapple": [
+"Ripen",
+"Gluttony",
+"Hustle"
+],
+"Appletun": [
+"Ripen",
+"Gluttony",
+"Thick Fat"
+],
+"Sandaconda": [
+"Sand Spit",
+"Shed Skin",
+"Sand Veil"
+],
+"Toxtricity": [
+"Punk Rock",
+"Plus",
+"Technician"
+],
+"Toxtricity-Low Key": [
+"Punk Rock",
+"Minus",
+"Technician"
+],
+"Grapploct": [
+"Limber",
+"Technician"
+],
+"Polteageist": [
+"Weak Armor",
+"Cursed Body"
+],
+"Polteageist-Antique": [
+"Weak Armor",
+"Cursed Body"
+],
+"Hatterene": [
+"Healer",
+"Anticipation",
+"Magic Bounce"
+],
+"Grimmsnarl": [
+"Prankster",
+"Frisk",
+"Pickpocket"
+],
+"Perrserker": [
+"Battle Armor",
+"Tough Claws",
+"Steely Spirit"
+],
+"Sirfetch’d": [
+"Steadfast",
+"Scrappy"
+],
+"Mr. Rime": [
+"Tangled Feet",
+"Screen Cleaner",
+"Ice Body"
+],
+"Runerigus": [
+"Wandering Spirit"
+],
+"Alcremie": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Alcremie-Ruby Cream": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Alcremie-Matcha Cream": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Alcremie-Mint Cream": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Alcremie-Lemon Cream": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Alcremie-Salted Cream": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Alcremie-Ruby Swirl": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Alcremie-Caramel Swirl": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Alcremie-Rainbow Swirl": [
+"Sweet Veil",
+"Aroma Veil"
+],
+"Falinks": [
+"Battle Armor",
+"Defiant"
+],
+"Falinks-Mega": [
+"Defiant"
+],
+"Pincurchin": [
+"Lightning Rod",
+"Electric Surge"
+],
+"Indeedee": [
+"Inner Focus",
+"Synchronize",
+"Psychic Surge"
+],
+"Indeedee-F": [
+"Own Tempo",
+"Synchronize",
+"Psychic Surge"
+],
+"Morpeko": [
+"Hunger Switch"
+],
+"Morpeko-Hangry": [
+"Hunger Switch"
+],
+"Dragapult": [
+"Clear Body",
+"Infiltrator",
+"Cursed Body"
+],
+"Wyrdeer": [
+"Intimidate",
+"Frisk",
+"Sap Sipper"
+],
+"Kleavor": [
+"Swarm",
+"Sheer Force",
+"Sharpness"
+],
+"Basculegion": [
+"Swift Swim",
+"Adaptability",
+"Mold Breaker"
+],
+"Basculegion-F": [
+"Swift Swim",
+"Adaptability",
+"Mold Breaker"
+],
+"Sneasler": [
+"Pressure",
+"Unburden",
+"Poison Touch"
+],
+"Overqwil": [
+"Poison Point",
+"Swift Swim",
+"Intimidate"
+],
+"Meowscarada": [
+"Overgrow",
+"Protean"
+],
+"Skeledirge": [
+"Blaze",
+"Unaware"
+],
+"Quaquaval": [
+"Torrent",
+"Moxie"
+],
+"Pawmot": [
+"Volt Absorb",
+"Natural Cure",
+"Iron Fist"
+],
+"Maushold": [
+"Friend Guard",
+"Cheek Pouch",
+"Technician"
+],
+"Maushold-Family of Four": [
+"Friend Guard",
+"Cheek Pouch",
+"Technician"
+],
+"Arboliva": [
+"Seed Sower",
+"Harvest"
+],
+"Squawkabilly": [
+"Intimidate",
+"Hustle",
+"Guts"
+],
+"Squawkabilly-Blue": [
+"Intimidate",
+"Hustle",
+"Guts"
+],
+"Squawkabilly-Yellow": [
+"Intimidate",
+"Hustle",
+"Sheer Force"
+],
+"Squawkabilly-White": [
+"Intimidate",
+"Hustle",
+"Sheer Force"
+],
+"Garganacl": [
+"Purifying Salt",
+"Sturdy",
+"Clear Body"
+],
+"Armarouge": [
+"Flash Fire",
+"Weak Armor"
+],
+"Ceruledge": [
+"Flash Fire",
+"Weak Armor"
+],
+"Bellibolt": [
+"Electromorphosis",
+"Static",
+"Damp"
+],
+"Mabosstiff": [
+"Intimidate",
+"Guard Dog",
+"Stakeout"
+],
+"Scovillain": [
+"Chlorophyll",
+"Insomnia",
+"Moody"
+],
+"Scovillain-Mega": [
+"318"
+],
+"Espathra": [
+"Opportunist",
+"Frisk",
+"Speed Boost"
+],
+"Tinkaton": [
+"Mold Breaker",
+"Own Tempo",
+"Pickpocket"
+],
+"Palafin": [
+"Zero to Hero"
+],
+"Palafin-Hero": [
+"Zero to Hero"
+],
+"Orthworm": [
+"Earth Eater",
+"Sand Veil"
+],
+"Glimmora": [
+"Toxic Debris",
+"Corrosion"
+],
+"Glimmora-Mega": [
+"Adaptability"
+],
+"Houndstone": [
+"Sand Rush",
+"Fluffy"
+],
+"Annihilape": [
+"Vital Spirit",
+"Inner Focus",
+"Defiant"
+],
+"Farigiraf": [
+"Cud Chew",
+"Armor Tail",
+"Sap Sipper"
+],
+"Kingambit": [
+"Defiant",
+"Supreme Overlord",
+"Pressure"
+],
+"Baxcalibur": [
+"Thermal Exchange",
+"Ice Body"
+],
+"Baxcalibur-Mega": [
+"Thermal Exchange"
+],
+"Gholdengo": [
+"Good as Gold"
+],
+"Sinistcha": [
+"Hospitality",
+"Heatproof"
+],
+"Sinistcha-Masterpiece": [
+"Hospitality",
+"Heatproof"
+],
+"Archaludon": [
+"Stamina",
+"Sturdy",
+"Stalwart"
+],
+"Hydrapple": [
+"Supersweet Syrup",
+"Regenerator",
+"Sticky Hold"
+]
+}

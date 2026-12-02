@@ -47,6 +47,11 @@ movimientos legales). Cuando salgan, se actualiza `calc/src/data/regulacion.ts`.
   de movimientos, objetos y habilidades usan la traducción oficial de Champions
   y, para lo que no está en el juego, la de PokeAPI. Se puede buscar en español
   o en inglés.
+- **Buscador de Pokémon** (botón «🔎 Buscar Pokémon», como el del
+  teambuilder de Showdown): por nombre, tipo, habilidad o movimiento que
+  aprende, combinando filtros, con tipos, habilidades y estadísticas base
+  ordenables. En «Solo legales» usa los learnsets de Champions; en la dex
+  completa, los de toda la saga. Al elegir una fila se carga en el panel.
 - **Dobles e individuales**, clima, campos, pantallas, Refuerzo,
   Compiescolta, Viento Afín, etc.
 - **Importar / exportar** pastes de Showdown (acepta puntos de Champions).
@@ -78,7 +83,8 @@ Un **efecto nuevo** de una habilidad u objeto no es un dato: se programa en
 
 Cuando se confirmen los learnsets nuevos, se actualiza
 `data/fuentes/champions-learnsets.json` (y `champions-i18n.json`) y se corre
-`node scripts/build-champions-data.mjs`.
+`node scripts/build-champions-data.mjs` (también regenera el índice del
+buscador, `src/js/data/champions-dex.js`).
 
 ### Actualizaciones automáticas
 
@@ -113,7 +119,8 @@ Abrir `dist/champions.html` (o servir `dist/` con cualquier servidor estático).
 
 Calculadora original de Honko, mantenida por Austin, Kris y colaboradores de
 [smogon/damage-calc](https://github.com/smogon/damage-calc) (MIT). Datos de
-Champions de [projectpokemon/champout](https://github.com/projectpokemon/champout)
-y nombres en español de [PokeAPI](https://pokeapi.co/). Pokémon es marca de
+Champions de [projectpokemon/champout](https://github.com/projectpokemon/champout),
+nombres en español de [PokeAPI](https://pokeapi.co/) y learnsets y habilidades
+de toda la saga de [@pkmn/dex](https://github.com/pkmn/ps) (MIT). Pokémon es marca de
 Nintendo, Game Freak y The Pokémon Company; este proyecto no está afiliado a
 ellos.
