@@ -324,6 +324,7 @@
 		[/(\d+)(st|nd|rd|th) Hit:/g, 'Golpe $1:'],
 		[/ \((\d+) hits\)/g, ' ($1 golpes)'],
 		[/ BP\b/g, ' de potencia'],
+		[/\(No Move\)/g, '(Sin movimiento)'],
 	];
 
 	function translateResult(text) {
